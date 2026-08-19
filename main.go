@@ -1,7 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/joho/godotenv"
+	//"dbreports/pkg/database"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	fmt.Println("Main started up")
+	fmt.Println("Reading env variables")
+	if err := godotenv.Load(); err != nil {
+		fmt.Println(".env file not found – continuing, will read variables from the task definition")
+	}
 }
